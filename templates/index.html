@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speaker Identification</title>
+    
+    <!-- Shoelace Components -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.12.0/cdn/themes/light.css" />
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.12.0/cdn/shoelace-autoloader.js"></script>
+    
+    <!-- Google Fonts - Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🎤 A.S.I.S</h1>
+            <p>Advanced Speaker Identification System</p>
+        </div>
+
+        <!-- Main Card -->
+        <div class="glass-card">
+            <sl-tab-group>
+                <!-- Enroll Tab -->
+                <sl-tab slot="nav" panel="enroll">
+                    <sl-icon slot="prefix" name="person-plus"></sl-icon>
+                    Enroll Speaker
+                </sl-tab>
+
+                <!-- Identify Tab -->
+                <sl-tab slot="nav" panel="identify">
+                    <sl-icon slot="prefix" name="mic"></sl-icon>
+                    Identify Speaker
+                </sl-tab>
+
+                <!-- Manage Tab -->
+                <sl-tab slot="nav" panel="manage">
+                    <sl-icon slot="prefix" name="people"></sl-icon>
+                    Manage Speakers
+                </sl-tab>
+
+                <!-- Enroll Panel -->
+                <sl-tab-panel name="enroll">
+                    <div class="section-header">
+                        <span class="section-icon">👤</span>
+                        <h2>Enroll New Speaker</h2>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="speaker-name">Speaker Name</label>
+                        <sl-input 
+                            id="speaker-name" 
+                            placeholder="Enter speaker name" 
+                            clearable
+                        ></sl-input>
+                        <sl-select id="existing-speakers" placeholder="Or update existing speaker" style="margin-top: 0.5rem;">
+                            <sl-option value="">-- Select existing speaker --</sl-option>
+                        </sl-select>
+                    </div>
+
+                    <div class="recording-area">
+                        <button class="recording-button" id="enroll-record-btn">
+                            🎙️
+                        </button>
+                        <div class="recording-status" id="enroll-status">Click to record training sample</div>
+                        <div class="recording-timer" id="enroll-timer">0:00</div>
+                        <sl-badge variant="neutral" pulse id="enroll-count-badge">0 / 5 samples</sl-badge>
+                    </div>
+
+                    <div class="audio-samples" id="enroll-samples"></div>
+
+                    <sl-button variant="primary" size="large" style="width: 100%;" id="enroll-submit-btn" disabled>
+                        <sl-icon slot="prefix" name="check-circle"></sl-icon>
+                        Save Speaker Profile
+                    </sl-button>
+                </sl-tab-panel>
+
+                <!-- Identify Panel -->
+                <sl-tab-panel name="identify">
+                    <div class="section-header">
+                        <span class="section-icon">🔍</span>
+                        <h2>Identify Speaker</h2>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confidence-threshold">Confidence Threshold: <span id="threshold-value">0.55</span></label>
+                        <sl-range 
+                            id="confidence-threshold" 
+                            min="0.3" 
+                            max="0.9" 
+                            step="0.05" 
+                            value="0.55"
+                        ></sl-range>
+                    </div>
+
+                    <div class="recording-area">
+                        <button class="recording-button" id="identify-record-btn">
+                            🎤
+                        </button>
+                        <div class="recording-status" id="identify-status">Click to speak</div>
+                        <div class="recording-timer" id="identify-timer">0:00</div>
+                    </div>
+
+                    <div id="identify-result"></div>
+                </sl-tab-panel>
+
+                <!-- Manage Panel -->
+                <sl-tab-panel name="manage">
+                    <div class="section-header">
+                        <span class="section-icon">👥</span>
+                        <h2>Enrolled Speakers</h2>
+                        <sl-button variant="text" size="small" id="refresh-speakers-btn">
+                            <sl-icon name="arrow-clockwise"></sl-icon>
+                        </sl-button>
+                    </div>
+
+                    <div class="speakers-list" id="speakers-list">
+                        <div class="empty-state">
+                            <div class="empty-state-icon">🎭</div>
+                            <div class="empty-state-text">No speakers enrolled yet</div>
+                        </div>
+                    </div>
+                </sl-tab-panel>
+            </sl-tab-group>
+        </div>
+    </div>
+
+    <!-- Application JavaScript -->
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

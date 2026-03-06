@@ -1,0 +1,714 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Palette orange/jaune moderne - plus vers le jaune */
+    --primary-orange: #ff8c42;
+    --secondary-orange: #ffa726;
+    --accent-yellow: #ffb74d;
+    --light-yellow: #ffc866;
+    --dark-orange: #ff7043;
+    
+    /* Glassmorphisme avancé */
+    --glass-bg: rgba(255, 255, 255, 0.08);
+    --glass-bg-strong: rgba(255, 255, 255, 0.12);
+    --glass-border: rgba(255, 255, 255, 0.25);
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    --glass-shadow-hover: 0 12px 48px 0 rgba(31, 38, 135, 0.25);
+    
+    /* Dégradés orange->jaune plus visibles */
+    --gradient-primary: linear-gradient(135deg, #ff8c42 0%, #ffa726 40%, #ffb74d 100%);
+    --gradient-warm: linear-gradient(135deg, #ffa726 0%, #ffb74d 50%, #ffc866 100%);
+    --gradient-hot: linear-gradient(135deg, #ff7043 0%, #ff8c42 100%);
+    
+    /* Typographie moderne */
+    --font-size-xs: 0.7rem;
+    --font-size-sm: 0.8rem;
+    --font-size-base: 0.9rem;
+    --font-size-lg: 1rem;
+    --font-size-xl: 1.2rem;
+    
+    /* Espacements réduits */
+    --spacing-xs: 0.4rem;
+    --spacing-sm: 0.6rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+}
+
+body {
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #3a3a3a 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    padding: var(--spacing-lg);
+    color: #2d3748;
+    font-size: var(--font-size-base);
+    line-height: 1.5;
+}
+
+/* Fond SANS animation pour meilleures perfs */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(255, 140, 66, 0.18), transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(255, 183, 77, 0.15), transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(255, 167, 38, 0.12), transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Animation supprimée - utiliser body::before statique à la place */
+
+/* Conteneur plus étroit */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+/* Header glassmorphisme orange */
+.header {
+    background: var(--glass-bg-strong);
+    backdrop-filter: blur(30px) saturate(180%);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: var(--spacing-lg) var(--spacing-xl);
+    margin-bottom: var(--spacing-lg);
+    box-shadow: var(--glass-shadow);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Animation shimmer supprimée */
+
+.header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: var(--spacing-xs);
+    letter-spacing: -0.02em;
+}
+
+.header p {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: var(--font-size-sm);
+    font-weight: 400;
+}
+
+/* Card glassmorphisme poussé */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(25px) saturate(150%);
+    -webkit-backdrop-filter: blur(25px) saturate(150%);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    padding: var(--spacing-lg);
+    box-shadow: var(--glass-shadow);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--glass-shadow-hover);
+    border-color: rgba(255, 140, 66, 0.35);
+}
+
+/* Tabs modernes et compacts */
+sl-tab-group {
+    --indicator-color: var(--primary-orange);
+    --track-color: rgba(255, 107, 53, 0.1);
+    margin-bottom: var(--spacing-lg);
+}
+
+sl-tab {
+    font-weight: 600;
+    font-size: var(--font-size-sm);
+}
+
+sl-tab::part(base) {
+    padding: var(--spacing-sm) var(--spacing-lg);
+    color: rgba(255, 255, 255, 0.7);
+    transition: all 0.3s ease;
+    border-radius: 8px;
+}
+
+sl-tab[active]::part(base) {
+    color: var(--accent-yellow);
+    background: rgba(255, 140, 66, 0.1);
+}
+
+/* Section headers compactes */
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-sm);
+    border-bottom: 1px solid rgba(255, 140, 66, 0.15);
+}
+
+.section-header h2 {
+    font-size: var(--font-size-xl);
+    font-weight: 600;
+    background: var(--gradient-warm);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.section-icon {
+    font-size: 1.4rem;
+    filter: drop-shadow(0 0 8px rgba(255, 140, 66, 0.5));
+}
+
+/* Formulaires glassmorphisme */
+.form-group {
+    margin-bottom: var(--spacing-md);
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: var(--spacing-xs);
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: var(--font-size-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Inputs avec glassmorphisme fort - OPTIMISÉ */
+sl-input::part(base),
+sl-select::part(combobox),
+sl-textarea::part(base) {
+    background: rgba(255, 255, 255, 0.08) !important;
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    border: 1px solid rgba(255, 140, 66, 0.25) !important;
+    border-radius: 10px !important;
+    color: white !important;
+    font-size: var(--font-size-sm) !important;
+    padding: var(--spacing-sm) var(--spacing-md) !important;
+    transition: all 0.3s ease !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+/* Fix pour l'alignement du texte dans l'input */
+sl-input::part(input) {
+    color: white !important;
+    padding: 0 !important;
+    height: auto !important;
+    line-height: 1.5 !important;
+    display: flex !important;
+    align-items: center !important;
+    background: transparent !important;  /* Supprime le fond par défaut */
+}
+
+/* Fix pour le form-control */
+sl-input::part(form-control) {
+    background: transparent !important;
+}
+
+/* Fix pour le form-control-input (conteneur de l'input) */
+sl-input::part(form-control-input) {
+    background: transparent !important;
+    padding: 0 !important;
+}
+
+/* Fix pour le label dans sl-input */
+sl-input::part(form-control-label) {
+    padding: 0 !important;
+}
+
+sl-input::part(base):hover,
+sl-select::part(combobox):hover,
+sl-textarea::part(base):hover {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border-color: rgba(255, 140, 66, 0.4) !important;
+    box-shadow: 0 0 20px rgba(255, 140, 66, 0.15) !important;
+}
+
+sl-input::part(base):focus-within,
+sl-select::part(combobox):focus,
+sl-textarea::part(base):focus {
+    background: rgba(255, 255, 255, 0.15) !important;
+    border-color: var(--primary-orange) !important;
+    box-shadow: 0 0 25px rgba(255, 107, 53, 0.25) !important;
+}
+
+/* Placeholder styling */
+sl-input::part(input)::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Fix pour les icônes dans sl-input (clear button, etc.) */
+sl-input::part(clear-button) {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+sl-input::part(clear-button):hover {
+    color: var(--primary-orange);
+}
+
+/* Fix pour le select dropdown */
+sl-select::part(display-input) {
+    background: transparent !important;
+    color: white !important;
+}
+
+sl-select::part(listbox) {
+    background: rgba(26, 26, 46, 0.95) !important;
+    backdrop-filter: blur(20px) !important;
+    border: 1px solid rgba(255, 140, 66, 0.3) !important;
+    border-radius: 10px !important;
+}
+
+/* Boutons modernes et compacts */
+sl-button {
+    font-weight: 600;
+    font-size: var(--font-size-sm);
+}
+
+sl-button::part(base) {
+    border-radius: 10px;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+sl-button[variant="primary"]::part(base) {
+    background: var(--gradient-primary);
+    border: none;
+    box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+}
+
+sl-button[variant="primary"]::part(base):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(255, 107, 53, 0.45);
+}
+
+sl-button[variant="success"]::part(base) {
+    background: var(--gradient-warm);
+    border: none;
+    box-shadow: 0 4px 15px rgba(255, 166, 43, 0.3);
+}
+
+sl-button[variant="danger"]::part(base) {
+    background: var(--gradient-hot);
+    border: none;
+}
+
+/* Zone d'enregistrement compacte - OPTIMISÉE (backdrop-filter réduit) */
+.recording-area {
+    background: rgba(255, 140, 66, 0.1);
+    border-radius: 12px;
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-md);
+    border: 1.5px dashed rgba(255, 140, 66, 0.3);
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.recording-area:hover {
+    background: rgba(255, 140, 66, 0.14);
+    border-color: rgba(255, 140, 66, 0.5);
+}
+
+.recording-button {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    border: none;
+    color: white;
+    font-size: 2.2rem;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 8px 30px rgba(255, 107, 53, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--spacing-sm);
+    position: relative;
+    overflow: hidden;
+}
+
+.recording-button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3), transparent 70%);
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 0.5s ease;
+}
+
+.recording-button:hover::before {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.recording-button:hover {
+    transform: scale(1.08) rotate(5deg);
+    box-shadow: 0 12px 40px rgba(255, 107, 53, 0.6);
+}
+
+.recording-button:active {
+    transform: scale(0.95);
+}
+
+.recording-button.recording {
+    background: var(--gradient-hot);
+    animation: recordingPulse 2s ease-in-out infinite;
+}
+
+@keyframes recordingPulse {
+    0%, 100% { 
+        transform: scale(1);
+        box-shadow: 0 8px 30px rgba(230, 57, 70, 0.4);
+    }
+    50% { 
+        transform: scale(1.12);
+        box-shadow: 0 12px 50px rgba(230, 57, 70, 0.7);
+    }
+}
+
+.recording-status {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: var(--spacing-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.recording-timer {
+    font-size: 1.6rem;
+    font-weight: 700;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: var(--spacing-sm);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Badge d'échantillons */
+sl-badge {
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+}
+
+sl-badge[variant="success"]::part(base) {
+    background: var(--gradient-warm);
+    border: none;
+}
+
+/* Liste d'échantillons compacte - OPTIMISÉE (backdrop-filter supprimé) */
+.audio-samples {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+.audio-sample {
+    background: rgba(255, 140, 66, 0.1);
+    border-radius: 10px;
+    padding: var(--spacing-sm);
+    text-align: center;
+    position: relative;
+    border: 1px solid rgba(255, 140, 66, 0.2);
+    transition: all 0.3s ease;
+}
+
+.audio-sample:hover {
+    background: rgba(255, 140, 66, 0.15);
+    border-color: rgba(255, 140, 66, 0.35);
+    transform: translateY(-2px);
+}
+
+/* Style différent pour les samples existants */
+.audio-sample.existing-sample {
+    background: rgba(255, 166, 43, 0.14);
+    border: 1px solid rgba(255, 166, 43, 0.3);
+}
+
+.audio-sample.existing-sample:hover {
+    background: rgba(255, 166, 43, 0.18);
+    border-color: rgba(255, 166, 43, 0.45);
+}
+
+/* Style pour les nouveaux samples */
+.audio-sample.new-sample {
+    background: rgba(255, 107, 53, 0.1);
+    border: 1px solid rgba(255, 107, 53, 0.25);
+    animation: newSamplePulse 2s ease-in-out;
+}
+
+@keyframes newSamplePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.audio-sample.new-sample:hover {
+    background: rgba(255, 107, 53, 0.14);
+    border-color: rgba(255, 107, 53, 0.4);
+}
+
+.audio-sample-icon {
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-xs);
+    filter: drop-shadow(0 0 6px rgba(255, 140, 66, 0.4));
+}
+
+.audio-sample-name {
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.8);
+    word-break: break-all;
+}
+
+.audio-sample-remove {
+    position: absolute;
+    top: var(--spacing-xs);
+    right: var(--spacing-xs);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--gradient-hot);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: var(--font-size-xs);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(230, 57, 70, 0.3);
+}
+
+.audio-sample-remove:hover {
+    transform: scale(1.2) rotate(90deg);
+    box-shadow: 0 4px 12px rgba(230, 57, 70, 0.5);
+}
+
+/* Carte de résultat - OPTIMISÉE (blur réduit) */
+.result-card {
+    background: rgba(255, 140, 66, 0.12);
+    border-radius: 12px;
+    padding: var(--spacing-lg);
+    text-align: center;
+    border: 1.5px solid rgba(255, 166, 43, 0.3);
+    margin-top: var(--spacing-md);
+    box-shadow: 0 8px 25px rgba(255, 140, 66, 0.15);
+}
+
+.result-card.unknown {
+    background: rgba(230, 57, 70, 0.12);
+    border-color: rgba(230, 57, 70, 0.3);
+}
+
+.result-speaker {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-xs);
+    background: var(--gradient-warm);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.result-confidence {
+    font-size: var(--font-size-lg);
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Confidence bar - OPTIMISÉE (blur réduit) */
+.confidence-bar {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: var(--spacing-sm);
+    border: 1px solid rgba(255, 140, 66, 0.2);
+}
+
+.confidence-fill {
+    height: 100%;
+    background: var(--gradient-primary);
+    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 10px rgba(255, 140, 66, 0.5);
+}
+
+/* Liste de speakers compacte - OPTIMISÉE (backdrop-filter réduit) */
+.speakers-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-md);
+}
+
+.speaker-card {
+    background: rgba(255, 140, 66, 0.1);
+    border-radius: 12px;
+    padding: var(--spacing-md);
+    border: 1px solid rgba(255, 140, 66, 0.2);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.speaker-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--gradient-primary);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.speaker-card:hover::before {
+    transform: scaleX(1);
+}
+
+.speaker-card:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 140, 66, 0.15);
+    border-color: rgba(255, 140, 66, 0.35);
+    box-shadow: 0 8px 20px rgba(255, 140, 66, 0.15);
+}
+
+.speaker-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-sm);
+}
+
+.speaker-name {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    background: var(--gradient-warm);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.speaker-utterances {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    color: rgba(255, 255, 255, 0.75);
+    font-size: var(--font-size-xs);
+}
+
+/* État vide */
+.empty-state {
+    text-align: center;
+    padding: var(--spacing-xl) var(--spacing-lg);
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.empty-state-icon {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-sm);
+    opacity: 0.4;
+    filter: drop-shadow(0 0 10px rgba(255, 140, 66, 0.3));
+}
+
+.empty-state-text {
+    font-size: var(--font-size-lg);
+    font-weight: 500;
+}
+
+/* Slider avec style orange */
+sl-range::part(base) {
+    --track-color-active: var(--primary-orange);
+    --thumb-size: 18px;
+}
+
+/* Responsive optimisé */
+@media (max-width: 768px) {
+    :root {
+        --font-size-base: 0.85rem;
+        --spacing-lg: 1rem;
+        --spacing-xl: 1.5rem;
+    }
+
+    body {
+        padding: var(--spacing-md);
+    }
+
+    .header h1 {
+        font-size: 1.6rem;
+    }
+
+    .glass-card {
+        padding: var(--spacing-md);
+    }
+
+    .recording-button {
+        width: 80px;
+        height: 80px;
+        font-size: 2rem;
+    }
+
+    .speakers-list,
+    .audio-samples {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Animation de chargement orange */
+sl-spinner::part(base) {
+    --track-color: rgba(255, 140, 66, 0.2);
+    --indicator-color: var(--primary-orange);
+}
+
+/* Scrollbar personnalisée */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--gradient-primary);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--gradient-hot);
+}
+
+/* Sélection de texte orange */
+::selection {
+    background: rgba(255, 107, 53, 0.3);
+    color: white;
+}
